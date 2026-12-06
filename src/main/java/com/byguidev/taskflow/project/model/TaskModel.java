@@ -23,6 +23,12 @@ public class TaskModel {
     @JoinColumn(name = "project_id", nullable = false)
     private ProjectModel project;
 
+    @Column(length = 120, nullable = false)
+    private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
     @Enumerated(value = EnumType.STRING)
     @Column(length = 20, nullable = false)
     private Status status;
