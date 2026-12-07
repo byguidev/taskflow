@@ -1,10 +1,14 @@
 package com.byguidev.taskflow.project.model;
 
+import com.byguidev.taskflow.project.dto.TaskRequestDTO;
 import com.byguidev.taskflow.project.model.constant.Priority;
 import com.byguidev.taskflow.project.model.constant.Status;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -14,6 +18,7 @@ import java.util.UUID;
 @Table(name = "tasks")
 @Getter
 @Setter
+@NoArgsConstructor
 public class TaskModel {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -40,7 +45,18 @@ public class TaskModel {
     private LocalDate dueDate;
 
     @Column(nullable = false)
+    @CreationTimestamp
     private OffsetDateTime createdAt;
 
+    @UpdateTimestamp
     private OffsetDateTime updatedAt;
+
+    public TaskModel(TaskRequestDTO taskDto, ProjectModel project) {
+        this.project = project;
+        this.title = taskDto.title();
+        this.description = taskDto.description();
+        this.status = taskDto.status();
+        this.priority = taskDto.priority();
+        this.dueDate = taskDto.dueDate();
+    }
 }
