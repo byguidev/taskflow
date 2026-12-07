@@ -1,5 +1,6 @@
 package com.byguidev.taskflow.project.dto;
 
+import com.byguidev.taskflow.project.model.TaskModel;
 import com.byguidev.taskflow.project.model.constant.Priority;
 import com.byguidev.taskflow.project.model.constant.Status;
 
@@ -18,4 +19,17 @@ public record TaskResponseDTO(
     OffsetDateTime createdAt,
     OffsetDateTime updatedAt
 ) {
+    public TaskResponseDTO(TaskModel task) {
+        this(
+                task.getId(),
+                task.getProject().getId(),
+                task.getTitle(),
+                task.getDescription(),
+                task.getStatus(),
+                task.getPriority(),
+                task.getDueDate(),
+                task.getCreatedAt(),
+                task.getUpdatedAt()
+        );
+    }
 }

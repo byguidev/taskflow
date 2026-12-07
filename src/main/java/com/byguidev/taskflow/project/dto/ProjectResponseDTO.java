@@ -1,5 +1,6 @@
 package com.byguidev.taskflow.project.dto;
 
+import com.byguidev.taskflow.project.model.ProjectModel;
 import jakarta.validation.constraints.Size;
 
 import java.time.OffsetDateTime;
@@ -11,4 +12,12 @@ public record ProjectResponseDTO(
         String description,
         OffsetDateTime createdAt
 ) {
+    public ProjectResponseDTO(ProjectModel project) {
+        this(
+                project.getId(),
+                project.getName(),
+                project.getDescription(),
+                project.getCreatedAt()
+        );
+    }
 }

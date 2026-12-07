@@ -10,10 +10,9 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 public record TaskRequestDTO(
-        @NotBlank(message = "O título da tarefa não pode ser nulo ou vazio.")
-        @Size(min = 3, max = 120, message = "O título da tarefa deve ter entre 3 e 120 caracteres.")
+        @NotBlank(message = "O título da tarefa não pode ser nulo ou vazio")
+        @Size(min = 3, max = 120, message = "O título da tarefa deve ter entre 3 e 120 caracteres")
         String title,
-
         String description,
         Status status,
         Priority priority,
