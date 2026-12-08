@@ -1,0 +1,6 @@
+ALTER TABLE projects
+    ADD COLUMN updated_at TIMESTAMP;
+
+ALTER TABLE tasks
+    ALTER COLUMN status TYPE VARCHAR(20),
+    ALTER COLUMN priority TYPE VARCHAR(10);
